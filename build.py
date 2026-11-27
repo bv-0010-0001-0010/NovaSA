@@ -13,13 +13,13 @@ OUT = pathlib.Path(__file__).parent
 BIZ = {
     "name": "Nova Construction Solutions SA",
     "legal": "Nova Construction Solutions SA Pty Ltd",
-    "street": "4 Blue Gum Avenue",
-    "suburb": "Woodville North",
-    "state": "SA",
-    "postcode": "5012",
+    "street": "13 Swanley St",
+    "suburb": "Stanhope Gardens",
+    "state": "NSW",
+    "postcode": "2768",
     "acn": "669 389 744",
     "email_admin": "admin@novaconstructions.com.au",
-    "service_area": "South Australia",
+    "service_area": "Sydney",
 }
 
 LOGO_SVG = "/assets/Black%20and%20White%20Modern%20Building%20Logo.svg"
@@ -68,8 +68,8 @@ def head(title, desc, path, og_type="website", extra_ld=""):
 <link rel="canonical" href="{canonical}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#102c27">
-<meta name="geo.region" content="AU-SA">
-<meta name="geo.placename" content="South Australia">
+<meta name="geo.region" content="AU-NSW">
+<meta name="geo.placename" content="Sydney">
 
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{BIZ['name']}">
@@ -164,7 +164,7 @@ def footer():
 
     <div class="foot-base">
       <span>&copy; <span data-year>2026</span> {BIZ['legal']}. All rights reserved.</span>
-      <span>Registered office in South Australia &middot; Services across {BIZ['service_area']}</span>
+      <span>Registered office in Sydney &middot; Services across {BIZ['service_area']}</span>
     </div>
   </div>
 </footer>
@@ -196,7 +196,7 @@ ORG_LD = f"""<script type="application/ld+json">
   "legalName": "{BIZ['legal']}",
   "identifier": {{"@type": "PropertyValue", "propertyID": "ACN", "value": "{BIZ['acn']}"}},
   "url": "{SITE}/",
-  "description": "Construction labour hire, skilled trades and workforce support for builders and contractors across South Australia.",
+  "description": "Construction labour hire, skilled trades and workforce support for builders and contractors across Sydney.",
   "email": "{BIZ['email_admin']}",
   "address": {{
     "@type": "PostalAddress",
@@ -206,7 +206,7 @@ ORG_LD = f"""<script type="application/ld+json">
     "postalCode": "{BIZ['postcode']}",
     "addressCountry": "AU"
   }},
-  "areaServed": {{"@type": "State", "name": "{BIZ['service_area']}"}},
+  "areaServed": {{"@type": "City", "name": "{BIZ['service_area']}"}},
   "knowsAbout": ["Construction labour hire", "Skilled trades", "Workforce solutions", "Civil construction", "Residential construction"],
   "contactPoint": [{{
     "@type": "ContactPoint",
@@ -251,15 +251,15 @@ def page_home():
     trades_li = "\n".join(f"        <li>{t}</li>" for t in TRADES)
 
     return head(
-        "Construction Labour Hire South Australia | Nova Construction Solutions SA",
-        "Nova Construction Solutions SA supports construction projects across South Australia with labour hire, skilled trades and workforce support.",
+        "Construction Labour Hire Sydney | Nova Construction Solutions SA",
+        "Nova Construction Solutions SA supports construction projects across Sydney with labour hire, skilled trades and workforce support.",
         "/", extra_ld=ld) + header("/") + f"""
 <main id="main">
 
   <section class="hero">
     {LATTICE}
     <div class="wrap hero-in">
-      <span class="eyebrow">Construction labour hire &middot; South Australia</span>
+      <span class="eyebrow">Construction labour hire &middot; Sydney</span>
       <h1>The right crew, on site, on time.</h1>
       <p class="lead">Nova Construction Solutions SA supports builders, contractors and project teams across South
         Australia with construction labour, skilled trades and site support matched to the scope of the job.</p>
@@ -271,7 +271,7 @@ def page_home():
     <div class="wrap">
       <dl class="hero-facts">
         <div><dt>Registered office</dt><dd>{BIZ['suburb']}, {BIZ['state']}</dd></div>
-        <div><dt>Coverage</dt><dd>South Australia</dd></div>
+        <div><dt>Coverage</dt><dd>Sydney</dd></div>
         <div><dt>Engagement</dt><dd>Day, week or program</dd></div>
         <div><dt>Enquiries</dt><dd><a href="mailto:{BIZ['email_admin']}">{BIZ['email_admin']}</a></dd></div>
       </dl>
@@ -325,7 +325,7 @@ def page_home():
       <div class="split">
         <div class="reveal">
           <h2>Tell us the task. We'll tell you who fits.</h2>
-          <p class="lead">Nova supports construction projects across South Australia. If a
+          <p class="lead">Nova supports construction projects across Sydney. If a
             requirement sits outside the list, say so — sourcing against a specific scope is the job.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/contact.html?type=Request%20workers">Request a crew</a>
@@ -371,8 +371,8 @@ def page_home():
       <p class="dimline"><span>Where we work</span><i></i></p>
       <div class="split">
         <div class="reveal">
-          <h2>Supporting projects across South Australia.</h2>
-          <p class="lead">Nova Construction Solutions SA works with builders and contractors across South Australia.
+          <h2>Supporting projects across Sydney.</h2>
+          <p class="lead">Nova Construction Solutions SA works with builders and contractors across Sydney.
             Share your site location and project requirements to discuss availability.</p>
         </div>
         <div class="reveal">
@@ -401,7 +401,7 @@ def page_home():
           <div>
             <h3 style="margin-top:.4rem">On the tools and after work?</h3>
             <p>Register your trade, tickets and availability, and we'll consider you for work as opportunities arise
-              across South Australia.</p>
+              across Sydney.</p>
             <div class="btn-row">
               <a class="btn btn--ghost" href="/for-workers.html">Register with Nova</a>
             </div>
@@ -417,7 +417,7 @@ def page_home():
 
 def page_services():
     ld = breadcrumb_ld("Services", "/services.html") + f"""<script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Service","serviceType":"Construction labour hire","provider":{{"@id":"{SITE}/#organisation"}},"areaServed":{{"@type":"State","name":"South Australia"}},"hasOfferCatalog":{{"@type":"OfferCatalog","name":"Construction workforce services","itemListElement":[
+{{"@context":"https://schema.org","@type":"Service","serviceType":"Construction labour hire","provider":{{"@id":"{SITE}/#organisation"}},"areaServed":{{"@type":"City","name":"Sydney"}},"hasOfferCatalog":{{"@type":"OfferCatalog","name":"Construction workforce services","itemListElement":[
 {{"@type":"Offer","itemOffered":{{"@type":"Service","name":"Construction labour hire"}}}},
 {{"@type":"Offer","itemOffered":{{"@type":"Service","name":"Skilled trades"}}}},
 {{"@type":"Offer","itemOffered":{{"@type":"Service","name":"Workforce solutions"}}}},
@@ -425,8 +425,8 @@ def page_services():
 </script>
 """
     return head(
-        "Construction Labour Hire & Skilled Trades South Australia | Nova Construction Solutions SA",
-        "Construction labour hire, skilled trades, workforce planning and site support for builders and contractors across South Australia.",
+        "Construction Labour Hire & Skilled Trades Sydney | Nova Construction Solutions SA",
+        "Construction labour hire, skilled trades, workforce planning and site support for builders and contractors across Sydney.",
         "/services.html", extra_ld=ld) + header("/services.html") + f"""
 """ + crumbs("Services", "/services.html") + f"""
 <main id="main">
@@ -561,13 +561,13 @@ def page_industries():
 
     return head(
         "Industries We Supply | Nova Construction Solutions SA",
-        "Construction workforce support for residential, commercial, civil, infrastructure, fit-out and maintenance projects across South Australia.",
+        "Construction workforce support for residential, commercial, civil, infrastructure, fit-out and maintenance projects across Sydney.",
         "/industries.html", extra_ld=breadcrumb_ld("Industries", "/industries.html")) + header("/industries.html") + f"""
 """ + crumbs("Industries", "/industries.html") + f"""
 <main id="main">
   <section class="wrap page-head">
     <span class="eyebrow">Industries</span>
-    <h1>Built for how South Australian construction runs.</h1>
+    <h1>Built for how Sydney construction runs.</h1>
     <p class="lead">Different sectors want different things from a labour supplier. A civil job lives on tickets and
       plant; a fit-out lives on sequencing. Nova supplies against the sector, not a single template.</p>
   </section>
@@ -616,15 +616,15 @@ def page_industries():
 
 def page_about():
     return head(
-        "About Nova Construction Solutions SA | South Australia",
-        "Nova Construction Solutions SA Pty Ltd supports builders and contractors with construction labour hire and skilled trades across South Australia.",
+        "About Nova Construction Solutions SA | Sydney",
+        "Nova Construction Solutions SA Pty Ltd supports builders and contractors with construction labour hire and skilled trades across Sydney.",
         "/about.html", extra_ld=breadcrumb_ld("About", "/about.html") + ORG_LD) + header("/about.html") + f"""
 """ + crumbs("About", "/about.html") + f"""
 <main id="main">
   <section class="wrap page-head">
     <span class="eyebrow">About Nova</span>
     <h1>A workforce partner, not a phone number.</h1>
-    <p class="lead">Nova Construction Solutions SA helps projects across South Australia get the right people, tickets and support —
+    <p class="lead">Nova Construction Solutions SA helps projects across Sydney get the right people, tickets and support —
       from a single labourer for a day through to workforce planning across a program.</p>
   </section>
 
@@ -719,15 +719,15 @@ def page_about():
 
 def page_workers():
     return head(
-        "Construction Jobs South Australia — Register With Nova Construction Solutions SA",
-        "Register your trade, tickets and availability with Nova Construction Solutions SA for construction labour and trade work across South Australia.",
+        "Construction Jobs Sydney — Register With Nova Construction Solutions SA",
+        "Register your trade, tickets and availability with Nova Construction Solutions SA for construction labour and trade work across Sydney.",
         "/for-workers.html", extra_ld=breadcrumb_ld("For workers", "/for-workers.html")) + header("/for-workers.html") + f"""
 """ + crumbs("For workers", "/for-workers.html") + f"""
 <main id="main">
   <section class="wrap page-head">
     <span class="eyebrow">For workers</span>
     <h1>Got a trade and a ticket? Let's talk.</h1>
-    <p class="lead">Nova places labourers, trades and plant operators on sites across South Australia.
+    <p class="lead">Nova places labourers, trades and plant operators on sites across Sydney.
       Register your details and we'll consider you for jobs as they come up.</p>
     <div class="btn-row">
       <a class="btn btn--primary" href="/contact.html?type=Looking%20for%20work">Register with Nova</a>
@@ -817,8 +817,8 @@ def page_workers():
 def page_contact():
     ld = breadcrumb_ld("Contact", "/contact.html") + ORG_LD
     return head(
-        "Contact Nova Construction Solutions SA | South Australia",
-        "Request a crew or ask a question. Contact Nova Construction Solutions SA by email for construction workforce enquiries across South Australia.",
+        "Contact Nova Construction Solutions SA | Sydney",
+        "Request a crew or ask a question. Contact Nova Construction Solutions SA by email for construction workforce enquiries across Sydney.",
         "/contact.html", extra_ld=ld) + header("/contact.html") + f"""
 """ + crumbs("Contact", "/contact.html") + f"""
 <main id="main">
@@ -1082,7 +1082,7 @@ def page_terms():
         Australian Consumer Law.</p>
 
       <h2>10. Governing law</h2>
-      <p>These terms are governed by the laws applicable in South Australia, Australia, and you submit to the
+      <p>These terms are governed by the laws applicable in New South Wales, Australia, and you submit to the
         non-exclusive jurisdiction of its courts.</p>
 
       <h2>11. Contact</h2>

@@ -134,7 +134,7 @@ function notifyOffice(data, received) {
     clean(data.message),
     '',
     '---',
-    'Received: ' + Utilities.formatDate(received, 'Australia/Adelaide', 'EEE d MMM yyyy, h:mm a'),
+    'Received: ' + Utilities.formatDate(received, 'Australia/Sydney', 'EEE d MMM yyyy, h:mm a'),
     'Page:     ' + (clean(data.page) || '/')
   ];
 
@@ -159,7 +159,7 @@ function confirmToSender(data) {
     '',
     '—',
     BUSINESS + ' Pty Ltd',
-    '4 Blue Gum Avenue, Woodville North SA 5012',
+    '13 Swanley St, Stanhope Gardens NSW 2768',
     'admin@novaconstructions.com.au',
     '',
     'This email is a confirmation of receipt only. It is not an offer, quote or',

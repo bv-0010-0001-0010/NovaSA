@@ -53,7 +53,7 @@ Google Sheet and the `admin@novaconstructions.com.au` inbox before launch.
 
 ## Launch checklist
 
-- [ ] Confirm the final service descriptions and South Australia coverage.
+- [ ] Confirm the final service descriptions and Sydney coverage.
 - [x] Add the supplied company logo.
 - [ ] Add approved project photography.
 - [ ] Confirm business registration details, including ABN, before publishing.
